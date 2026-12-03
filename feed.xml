@@ -18,6 +18,23 @@
     </image>
     <atom:link href="https://chanlaze.github.io/SciencePodcast/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>科學新知與科學回憶錄 2026-12-03｜火星奇異照片、重力傳訊、PVC還原、基改蕃薯及相對論時間差</title>
+      <description>1. 火星上有水母在起舞？拆解好奇號3年前的奇異照片之謎。 — https://www.youtube.com/watch?v=bYQLMfZjVY0
+2. 科學家首次實現以無可阻擋的重力作為傳遞資訊的方法。 — https://www.youtube.com/watch?v=OuGlgUmnutM
+3. PVC塑膠終於有低成本方法還原成為潤滑油。 — https://www.youtube.com/watch?v=a5foZO4OiEs
+4. 蕃薯在人類食用之前已經歷過大自然細菌的基因改造。 — https://www.youtube.com/watch?v=zb6VLA4p1o8
+山上的時間會比山下溜走得慢，理論上存在的相對論效應得以測量驗證。 — https://www.youtube.com/watch?v=tUqIG-GiEy4</description>
+      <link>https://chanlaze.github.io/SciencePodcast/</link>
+      <guid isPermaLink="false">science-frontier-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0800</pubDate>
+      <enclosure url="https://chanlaze.github.io/SciencePodcast/podcasts/science-combined-2026-12-03.mp3" length="48000906" type="audio/mpeg" />
+      <itunes:author>Science Frontier (科學新知)</itunes:author>
+      <itunes:duration>4800</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://chanlaze.github.io/SciencePodcast/chapters/combined-2026-12-03.json" type="application/json+chapters" />
+    </item>
+    <item>
       <title>科學新知與科學回憶錄 2026-11-25｜水星與月壤、量子防駭、腦神經、黎曼猜想及裹屍布DNA</title>
       <description>1. 歐洲日本聯手探索水星的儀器歷時八年終於抵達。月球土壤要種出薯仔，需要加上甚麼？ — https://www.youtube.com/watch?v=JRWJ4nRK76Q
 2. 運用量子訊號在光纖傳遞的時間差來辦別黑客入侵，是何等招數？ — https://www.youtube.com/watch?v=-rsiY8DxhOA
