@@ -18,6 +18,23 @@
     </image>
     <atom:link href="https://chanlaze.github.io/SciencePodcast/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>科學新知與科學回憶錄 2026-12-10｜Roman與天問2號、黑洞重力透鏡、逆音爆、無顏料油漆及伽利略望遠鏡</title>
+      <description>1. Roman望遠鏡成功送回第一批高清天文影像。中國天問2號成功抵達小行星採樣。 — https://www.youtube.com/watch?v=ZTQ9FgpEpBQ
+2. 最近的黑洞離我們多遠？首次發現重力波訊號受重力透鏡效應干涉。 — https://www.youtube.com/watch?v=hLHUvliXEcg
+3. 傳說中的逆音爆現像首次在實驗中實現，與日常所見的音爆有何不同？ — https://www.youtube.com/watch?v=z9IHDwdqkkU
+4. 科學家造出超輕盈而又不含化學顏料，卻能展現顏色的油漆。 — https://www.youtube.com/watch?v=n6fc3Pko6DU
+伽利略有否發明比雙鏡片望遠鏡更複雜精密的四鏡片望遠鏡？ — https://www.youtube.com/watch?v=o0E5zXuHHTc</description>
+      <link>https://chanlaze.github.io/SciencePodcast/</link>
+      <guid isPermaLink="false">science-frontier-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0800</pubDate>
+      <enclosure url="https://chanlaze.github.io/SciencePodcast/podcasts/science-combined-2026-12-10.mp3" length="52570316" type="audio/mpeg" />
+      <itunes:author>Science Frontier (科學新知)</itunes:author>
+      <itunes:duration>5257</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://chanlaze.github.io/SciencePodcast/chapters/combined-2026-12-10.json" type="application/json+chapters" />
+    </item>
+    <item>
       <title>科學新知與科學回憶錄 2026-12-03｜火星奇異照片、重力傳訊、PVC還原、基改蕃薯及相對論時間差</title>
       <description>1. 火星上有水母在起舞？拆解好奇號3年前的奇異照片之謎。 — https://www.youtube.com/watch?v=bYQLMfZjVY0
 2. 科學家首次實現以無可阻擋的重力作為傳遞資訊的方法。 — https://www.youtube.com/watch?v=OuGlgUmnutM
