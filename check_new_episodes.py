@@ -11,6 +11,8 @@ from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
+COOKIES = ROOT / ".tools" / "youtube-cookies.txt"
+DENO = ROOT / ".tools" / "deno" / "deno.exe"
 PLAYLIST = "https://www.youtube.com/playlist?list=PL0jaUPVBk3akYF-CYI6k6VY6j5do3XgHq"
 LIVE_FEED = "https://chanlaze.github.io/SciencePodcast/feed.xml"
 PART_PATTERN = re.compile(r"(20\d{2}-\d{2}-\d{2})\s+Part\s*([1-4])\b", re.I)
@@ -59,12 +61,21 @@ def main() -> None:
             if not video_id:
                 raise RuntimeError(f"Missing video ID for {date} Part {number}")
             template = str(ROOT / "parts" / f"{date}-part{number}-%(id)s.%(ext)s")
-            node = shutil.which("node")
+            js_runtimes = {}
+            if DENO.is_file():
+                js_runtimes["deno"] = {"path": str(DENO)}
+            elif deno := shutil.which("deno"):
+                js_runtimes["deno"] = {"path": deno}
+            if node := shutil.which("node"):
+                js_runtimes["node"] = {"path": node}
             options = {"format": "bestaudio/best", "outtmpl": template, "writeinfojson": True,
-                       "overwrites": False, "noplaylist": True, "quiet": True, "noprogress": True,
-                       "extractor_args": {"youtube": {"player_client": ["android"]}}}
-            if node:
-                options["js_runtimes"] = {"node": {"path": node}}
+                       "overwrites": False, "noplaylist": True, "quiet": True, "noprogress": True}
+            if js_runtimes:
+                options["js_runtimes"] = js_runtimes
+            if COOKIES.is_file():
+                options["cookiefile"] = str(COOKIES)
+            else:
+                options["extractor_args"] = {"youtube": {"player_client": ["android"]}}
             with yt_dlp.YoutubeDL(options) as ydl:
                 result = ydl.download([f"https://www.youtube.com/watch?v={video_id}"])
                 if result != 0:
