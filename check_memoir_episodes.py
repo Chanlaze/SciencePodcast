@@ -16,6 +16,8 @@ from build_podcast import escaped, mp3_chapter_count
 
 
 ROOT = Path(__file__).resolve().parent
+COOKIES = ROOT / ".tools" / "youtube-cookies.txt"
+DENO = ROOT / ".tools" / "deno" / "deno.exe"
 PLAYLIST = "https://www.youtube.com/playlist?list=PL0jaUPVBk3an6l25NwqOV4KYLf37GOKMp"
 LIVE_FEED = "https://chanlaze.github.io/SciencePodcast/feed.xml"
 START_DATE = "2026-10-26"  # The user requested future releases only; do not backfill.
@@ -81,11 +83,21 @@ def main() -> None:
             raise RuntimeError(f"Missing Science Memoir video ID for {date}")
         stem = f"memoir-{date}-{video_id}"
         template = str(parts_dir / f"memoir-{date}-%(id)s.%(ext)s")
-        options = {"format": "bestaudio/best", "outtmpl": template, "writeinfojson": True,
-                   "overwrites": False, "noplaylist": True, "quiet": True, "noprogress": True,
-                   "extractor_args": {"youtube": {"player_client": ["android"]}}}
+        js_runtimes = {}
+        if DENO.is_file():
+            js_runtimes["deno"] = {"path": str(DENO)}
+        elif deno := shutil.which("deno"):
+            js_runtimes["deno"] = {"path": deno}
         if node := shutil.which("node"):
-            options["js_runtimes"] = {"node": {"path": node}}
+            js_runtimes["node"] = {"path": node}
+        options = {"format": "bestaudio/best", "outtmpl": template, "writeinfojson": True,
+                   "overwrites": False, "noplaylist": True, "quiet": True, "noprogress": True}
+        if js_runtimes:
+            options["js_runtimes"] = js_runtimes
+        if COOKIES.is_file():
+            options["cookiefile"] = str(COOKIES)
+        else:
+            options["extractor_args"] = {"youtube": {"player_client": ["android"]}}
         for attempt in range(3):
             try:
                 with yt_dlp.YoutubeDL(options) as ydl:
