@@ -18,6 +18,23 @@
     </image>
     <atom:link href="https://chanlaze.github.io/SciencePodcast/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>科學新知與科學回憶錄 2026-12-24｜星艦與太空站、加速器處理核廢、室溫超導、PFAS降解及胎兒見光</title>
+      <description>1. SpaceX星艦兩級推進完成塔台回收。國際太空站遇上散熱器故障。 — https://www.youtube.com/watch?v=bHWOERZ9oX0
+2. 以迴旋加速器回收高輻射核廢料有多可行？ — https://www.youtube.com/watch?v=dkn40sdFU6A
+3. 接近室溫超導體出現，今次會是驚喜還是失望？ — https://www.youtube.com/watch?v=sImyAPOWl5I
+4. 耶魯大學開發紫外光降解PFAS永恆化學物技術。 — https://www.youtube.com/watch?v=2cX2VrCPSJk
+胎兒在母親腹中是否完全不見光？如何估計？ — https://www.youtube.com/watch?v=9-UiOz4EcRs</description>
+      <link>https://chanlaze.github.io/SciencePodcast/</link>
+      <guid isPermaLink="false">science-frontier-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0800</pubDate>
+      <enclosure url="https://chanlaze.github.io/SciencePodcast/podcasts/science-combined-2026-12-24.mp3" length="47129415" type="audio/mpeg" />
+      <itunes:author>Science Frontier (科學新知)</itunes:author>
+      <itunes:duration>4713</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://chanlaze.github.io/SciencePodcast/chapters/combined-2026-12-24.json" type="application/json+chapters" />
+    </item>
+    <item>
       <title>科學新知與科學回憶錄 2026-12-17｜量子糾纏、不破肥皂泡、貴金屬回收、無酒精酒及諾曼弟鋼砂</title>
       <description>1. 科學家首次實現不同種類粒子的量子糾纏，這會衝擊哪種科技？ — https://www.youtube.com/watch?v=1fp8ZfYNYfA
 2. 如何能使肥皂泡長久存在，甚至刺不破？ — https://www.youtube.com/watch?v=lIv6ucw0vk8
