@@ -20,6 +20,7 @@ ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
 PODCAST = "https://podcastindex.org/namespace/1.0"
 EPISODE_TITLES = json.loads((ROOT / "episode_titles.json").read_text(encoding="utf-8"))
+CATALOG_PATH = ROOT / "episodes_catalog.json"
 ET.register_namespace("itunes", ITUNES)
 ET.register_namespace("atom", ATOM)
 ET.register_namespace("podcast", PODCAST)
@@ -36,8 +37,11 @@ def main():
     import imageio_ffmpeg
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8")) if CATALOG_PATH.is_file() else {}
     memoir_audio = list((ROOT / "podcasts").glob("science-memoir-*.mp3"))
-    has_memoir = bool(memoir_audio)
+    has_memoir = bool(memoir_audio) or any(
+        entry.get("series") in ("memoir", "combined") for entry in catalog.values()
+    )
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     tag(channel, "title", "科學新知｜音頻版")
@@ -67,15 +71,55 @@ def main():
     chapter_dir.mkdir(exist_ok=True)
     combined_dates = {audio.stem.removeprefix("science-combined-")
                       for audio in (ROOT / "podcasts").glob("science-combined-*.mp3")}
-    audio_files = [(audio.stem.removeprefix("science-frontier-"), "frontier", audio)
-                   for audio in (ROOT / "podcasts").glob("science-frontier-*.mp3")]
-    audio_files += [(audio.stem.removeprefix("science-memoir-"), "memoir", audio)
-                    for audio in memoir_audio]
-    audio_files = [(date, series, audio) for date, series, audio in audio_files
-                   if date not in combined_dates]
-    audio_files += [(audio.stem.removeprefix("science-combined-"), "combined", audio)
-                    for audio in (ROOT / "podcasts").glob("science-combined-*.mp3")]
-    for date, series, audio in sorted(audio_files, reverse=True):
+    combined_dates |= {date for date, entry in catalog.items() if entry.get("series") == "combined"}
+
+    local_entries = {}
+    for audio in (ROOT / "podcasts").glob("science-frontier-*.mp3"):
+        date = audio.stem.removeprefix("science-frontier-")
+        if date not in combined_dates:
+            local_entries[date] = ("frontier", audio)
+    for audio in memoir_audio:
+        date = audio.stem.removeprefix("science-memoir-")
+        if date not in combined_dates:
+            local_entries[date] = ("memoir", audio)
+    for audio in (ROOT / "podcasts").glob("science-combined-*.mp3"):
+        date = audio.stem.removeprefix("science-combined-")
+        local_entries[date] = ("combined", audio)
+
+    all_dates = sorted(set(catalog) | set(local_entries), reverse=True)
+    updated_catalog = {}
+    for date in all_dates:
+        if date in local_entries:
+            series, audio = local_entries[date]
+            probe = subprocess.run([ffmpeg, "-hide_banner", "-i", str(audio)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            duration_match = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", probe.stderr)
+            if not duration_match:
+                raise ValueError(f"Cannot read duration for {audio}")
+            hours, minutes, seconds = duration_match.groups()
+            total_seconds = round(int(hours) * 3600 + int(minutes) * 60 + float(seconds))
+            expected_chapters = {"frontier": 4, "memoir": 1, "combined": 5}[series]
+            if mp3_chapter_count(audio) != expected_chapters:
+                raise ValueError(f"Expected {expected_chapters} MP3 chapters in {audio}")
+            audio_name = audio.name
+            audio_size = audio.stat().st_size
+        else:
+            entry = catalog[date]
+            series = entry["series"]
+            audio_name = entry["filename"]
+            audio_size = int(entry["size"])
+            total_seconds = int(entry["duration"])
+            expected_chapters = {"frontier": 4, "memoir": 1, "combined": 5}[series]
+            if int(entry["chapters"]) != expected_chapters:
+                raise ValueError(f"Catalog chapter count mismatch for {date}")
+
+        updated_catalog[date] = {
+            "series": series,
+            "filename": audio_name,
+            "size": audio_size,
+            "duration": total_seconds,
+            "chapters": expected_chapters,
+        }
+
         if series in ("frontier", "combined"):
             part_info = {}
             for path in sorted((ROOT / "parts").glob("*.info.json")):
@@ -94,16 +138,6 @@ def main():
             memoir_info = json.loads(info_files[0].read_text(encoding="utf-8"))
             if "科學回憶錄" not in memoir_info.get("title", ""):
                 raise ValueError(f"Science Memoir source title mismatch for {date}")
-
-        probe = subprocess.run([ffmpeg, "-hide_banner", "-i", str(audio)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        duration_match = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", probe.stderr)
-        if not duration_match:
-            raise ValueError(f"Cannot read duration for {audio}")
-        hours, minutes, seconds = duration_match.groups()
-        total_seconds = round(int(hours) * 3600 + int(minutes) * 60 + float(seconds))
-        expected_chapters = {"frontier": 4, "memoir": 1, "combined": 5}[series]
-        if mp3_chapter_count(audio) != expected_chapters:
-            raise ValueError(f"Expected {expected_chapters} MP3 chapters in {audio}")
 
         chapters = []
         details = []
@@ -146,14 +180,16 @@ def main():
         tag(episode, "guid", guid, isPermaLink="false")
         published = datetime.fromisoformat(date).replace(hour=12, tzinfo=timezone(timedelta(hours=8)))
         tag(episode, "pubDate", format_datetime(published))
-        audio_url = f"{AUDIO_BASE}/{audio.name}"
-        ET.SubElement(episode, "enclosure", url=audio_url, length=str(audio.stat().st_size), type="audio/mpeg")
+        audio_url = f"{AUDIO_BASE}/{audio_name}"
+        ET.SubElement(episode, "enclosure", url=audio_url, length=str(audio_size), type="audio/mpeg")
         tag(episode, f"{{{ITUNES}}}author", "Science Frontier (科學新知)")
         tag(episode, f"{{{ITUNES}}}duration", str(total_seconds))
         tag(episode, f"{{{ITUNES}}}episodeType", "full")
         tag(episode, f"{{{ITUNES}}}explicit", "false")
         ET.SubElement(episode, f"{{{PODCAST}}}chapters", url=BASE + "/chapters/" + chapter_file.name, type="application/json+chapters")
         cards.append(f'<article><h2>{html.escape(title)}</h2><audio controls preload="none" src="{audio_url}"></audio><p><a href="{audio_url}">下載 MP3（需連接 Tailscale）</a> · <a href="chapters/{chapter_file.name}">章節</a></p></article>')
+
+    CATALOG_PATH.write_text(json.dumps(updated_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ET.indent(rss, space="  ")
     ET.ElementTree(rss).write(ROOT / "feed.xml", encoding="utf-8", xml_declaration=True)

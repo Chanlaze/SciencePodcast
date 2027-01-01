@@ -1,0 +1,121 @@
+{
+  "2026-12-31": {
+    "series": "combined",
+    "filename": "science-combined-2026-12-31.mp3",
+    "size": 56152339,
+    "duration": 5615,
+    "chapters": 5
+  },
+  "2026-12-24": {
+    "series": "combined",
+    "filename": "science-combined-2026-12-24.mp3",
+    "size": 47129415,
+    "duration": 4713,
+    "chapters": 5
+  },
+  "2026-12-17": {
+    "series": "combined",
+    "filename": "science-combined-2026-12-17.mp3",
+    "size": 44747256,
+    "duration": 4475,
+    "chapters": 5
+  },
+  "2026-12-10": {
+    "series": "combined",
+    "filename": "science-combined-2026-12-10.mp3",
+    "size": 52570316,
+    "duration": 5257,
+    "chapters": 5
+  },
+  "2026-12-03": {
+    "series": "combined",
+    "filename": "science-combined-2026-12-03.mp3",
+    "size": 48000906,
+    "duration": 4800,
+    "chapters": 5
+  },
+  "2026-11-25": {
+    "series": "combined",
+    "filename": "science-combined-2026-11-25.mp3",
+    "size": 45879368,
+    "duration": 4588,
+    "chapters": 5
+  },
+  "2026-11-19": {
+    "series": "combined",
+    "filename": "science-combined-2026-11-19.mp3",
+    "size": 53600291,
+    "duration": 5360,
+    "chapters": 5
+  },
+  "2026-11-12": {
+    "series": "combined",
+    "filename": "science-combined-2026-11-12.mp3",
+    "size": 46502067,
+    "duration": 4650,
+    "chapters": 5
+  },
+  "2026-11-05": {
+    "series": "combined",
+    "filename": "science-combined-2026-11-05.mp3",
+    "size": 47480306,
+    "duration": 4748,
+    "chapters": 5
+  },
+  "2026-10-29": {
+    "series": "combined",
+    "filename": "science-combined-2026-10-29.mp3",
+    "size": 52671142,
+    "duration": 5267,
+    "chapters": 5
+  },
+  "2026-10-22": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-10-22.mp3",
+    "size": 37136432,
+    "duration": 3714,
+    "chapters": 4
+  },
+  "2026-10-15": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-10-15.mp3",
+    "size": 39018085,
+    "duration": 3902,
+    "chapters": 4
+  },
+  "2026-10-08": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-10-08.mp3",
+    "size": 36464168,
+    "duration": 3646,
+    "chapters": 4
+  },
+  "2026-10-01": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-10-01.mp3",
+    "size": 38812632,
+    "duration": 3881,
+    "chapters": 4
+  },
+  "2026-09-24": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-09-24.mp3",
+    "size": 41137232,
+    "duration": 4114,
+    "chapters": 4
+  },
+  "2026-09-17": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-09-17.mp3",
+    "size": 41468745,
+    "duration": 4147,
+    "chapters": 4
+  },
+  "2026-09-10": {
+    "series": "frontier",
+    "filename": "science-frontier-2026-09-10.mp3",
+    "size": 45286800,
+    "duration": 4529,
+    "chapters": 4
+  }
+}
