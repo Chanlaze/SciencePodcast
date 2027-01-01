@@ -83,20 +83,12 @@ def main() -> None:
 
     subprocess.run([sys.executable, str(ROOT / "build_podcast.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "build_combined.py")], check=True)
-    combined_dates = {p.stem.removeprefix("science-combined-") for p in (ROOT / "podcasts").glob("science-combined-*.mp3")}
-    audio_bytes = sum(
-        p.stat().st_size for p in (ROOT / "podcasts").glob("science-*.mp3")
-        if p.stem.startswith("science-combined-")
-        or p.stem.removeprefix("science-frontier-").removeprefix("science-memoir-") not in combined_dates
-    )
-    if audio_bytes > 900 * 1024 * 1024:
-        raise RuntimeError("Podcast audio is approaching GitHub Pages' 1 GB site limit; choose another GitHub hosting layout before publishing more episodes")
     summary = {
         date: [parts[number]["title"] for number in range(1, 5)]
         for date, parts in new_shows.items()
     }
     print("NEW_COMPLETE_EPISODES " + json.dumps(summary, ensure_ascii=True))
-    print("Add a short four-topic title for each new date to episode_titles.json, then run python build_feed.py and publish the changed files.")
+    print("Add a short four-topic title for each new date to episode_titles.json, upload MP3s via python publish_nas_audio.py, then run python build_feed.py and publish the changed metadata files.")
 
 
 if __name__ == "__main__":

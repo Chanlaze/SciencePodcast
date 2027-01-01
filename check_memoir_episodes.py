@@ -140,16 +140,8 @@ def main() -> None:
         completed[date] = {"title": info["title"], "video": info["webpage_url"]}
 
     subprocess.run([sys.executable, str(ROOT / "build_combined.py")], check=True)
-    combined_dates = {p.stem.removeprefix("science-combined-") for p in output_dir.glob("science-combined-*.mp3")}
-    audio_bytes = sum(
-        p.stat().st_size for p in output_dir.glob("science-*.mp3")
-        if p.stem.startswith("science-combined-")
-        or p.stem.removeprefix("science-frontier-").removeprefix("science-memoir-") not in combined_dates
-    )
-    if audio_bytes > 900 * 1024 * 1024:
-        raise RuntimeError("Podcast audio is approaching GitHub Pages' 1 GB site limit; review hosting before publishing")
     print("NEW_MEMOIR_EPISODES " + json.dumps(completed, ensure_ascii=True))
-    print("Add a concise Traditional Chinese topic title for each new date under memoir-YYYY-MM-DD in episode_titles.json, then run python build_feed.py and publish.")
+    print("Add a concise Traditional Chinese topic title for each new date under memoir-YYYY-MM-DD in episode_titles.json, upload MP3s via python publish_nas_audio.py, then run python build_feed.py and publish.")
 
 
 if __name__ == "__main__":

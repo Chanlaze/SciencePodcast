@@ -15,6 +15,7 @@ from build_podcast import mp3_chapter_count
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://chanlaze.github.io/SciencePodcast"
+AUDIO_BASE = "https://chanlazenewnas.tail024a28.ts.net/sciencepodcast"
 ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
 PODCAST = "https://podcastindex.org/namespace/1.0"
@@ -145,13 +146,14 @@ def main():
         tag(episode, "guid", guid, isPermaLink="false")
         published = datetime.fromisoformat(date).replace(hour=12, tzinfo=timezone(timedelta(hours=8)))
         tag(episode, "pubDate", format_datetime(published))
-        ET.SubElement(episode, "enclosure", url=BASE + "/podcasts/" + audio.name, length=str(audio.stat().st_size), type="audio/mpeg")
+        audio_url = f"{AUDIO_BASE}/{audio.name}"
+        ET.SubElement(episode, "enclosure", url=audio_url, length=str(audio.stat().st_size), type="audio/mpeg")
         tag(episode, f"{{{ITUNES}}}author", "Science Frontier (科學新知)")
         tag(episode, f"{{{ITUNES}}}duration", str(total_seconds))
         tag(episode, f"{{{ITUNES}}}episodeType", "full")
         tag(episode, f"{{{ITUNES}}}explicit", "false")
         ET.SubElement(episode, f"{{{PODCAST}}}chapters", url=BASE + "/chapters/" + chapter_file.name, type="application/json+chapters")
-        cards.append(f'<article><h2>{html.escape(title)}</h2><audio controls preload="none" src="podcasts/{audio.name}"></audio><p><a href="podcasts/{audio.name}">下載 MP3</a> · <a href="chapters/{chapter_file.name}">章節</a></p></article>')
+        cards.append(f'<article><h2>{html.escape(title)}</h2><audio controls preload="none" src="{audio_url}"></audio><p><a href="{audio_url}">下載 MP3（需連接 Tailscale）</a> · <a href="chapters/{chapter_file.name}">章節</a></p></article>')
 
     ET.indent(rss, space="  ")
     ET.ElementTree(rss).write(ROOT / "feed.xml", encoding="utf-8", xml_declaration=True)
